@@ -1,0 +1,6 @@
+{
+  "name": "QUOTEFLOW",
+  "description": "Discover Words. Save Inspiration. Fetch random inspirational quotes, save unique quotes automatically in SQLite, search history, and copy or share quotes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

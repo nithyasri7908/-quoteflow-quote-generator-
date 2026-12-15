@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QUOTEFLOW — Discover Words. Save Inspiration.</title>
+    <meta
+      name="description"
+      content="Discover Words. Save Inspiration. Fetch random inspirational quotes, save unique quotes automatically in SQLite, search history, and copy or share quotes."
+    />
+    <meta property="og:title" content="QUOTEFLOW — Discover Words. Save Inspiration." />
+    <meta
+      property="og:description"
+      content="Fetch random inspirational quotes, save unique quotes automatically in SQLite, search history, and copy or share quotes."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--primary"></div>
+      <div class="ambient-orb ambient-orb--secondary"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-wordmark">QUOTEFLOW</a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#history" class="nav-link">Quote History</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="theme-toggle-btn"
+            aria-label="Toggle dark or light theme"
+          >
+            <span id="theme-icon" class="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Hero & Main Quote Section -->
+      <section id="home" aria-labelledby="hero-heading" class="hero-section">
+        <div class="hero-intro">
+          <p class="hero-kicker">Discover Words. Save Inspiration.</p>
+          <h1 id="hero-heading" class="hero-title">Find Your Daily Inspiration</h1>
+          <p class="hero-subtitle">A new thought can change your day.</p>
+        </div>
+
+        <div class="quote-card glass-surface">
+          <div id="quote-loading" class="quote-loading hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Fetching inspiration...</span>
+          </div>
+
+          <figure id="quote-figure" class="quote-figure">
+            <div class="quote-glyph" aria-hidden="true">“</div>
+            <blockquote id="featured-quote-text" class="featured-quote-text">
+              Loading your daily inspiration...
+            </blockquote>
+            <figcaption class="featured-quote-meta">
+              <span id="featured-quote-author" class="featured-quote-author">—</span>
+              <span class="meta-separator" aria-hidden="true">·</span>
+              <span id="featured-quote-date" class="featured-quote-date">Saved just now</span>
+            </figcaption>
+          </figure>
+
+          <div
+            id="feedback-banner"
+            class="feedback-banner hidden"
+            role="status"
+            aria-live="polite"
+          >
+            <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+            <span id="feedback-text"></span>
+          </div>
+
+          <div class="quote-actions">
+            <button id="generate-btn" type="button" class="btn btn-primary">
+              <span id="generate-btn-spinner" class="spinner spinner-light hidden" aria-hidden="true"></span>
+              <span id="generate-btn-label">Generate New Quote</span>
+            </button>
+            <button id="copy-btn" type="button" class="btn btn-secondary">
+              Copy Quote
+            </button>
+            <button id="share-btn" type="button" class="btn btn-secondary">
+              Share Quote
+            </button>
+          </div>
+        </div>
+
+        <!-- Statistics Strip -->
+        <div class="stats-strip glass-surface" aria-label="Quote archive statistics">
+          <div class="stat-cell">
+            <p class="stat-label">Total Unique Quotes Saved</p>
+            <p id="stat-total" class="stat-value">0</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-label">Quotes Displayed in History</p>
+            <p class="stat-value">
+              <span id="stat-displayed">0</span>
+              <span class="stat-sub">/ 10 max</span>
+            </p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-label">Latest Quote Fetched</p>
+            <p id="stat-latest" class="stat-value stat-value--date">No quotes yet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote History Section -->
+      <section id="history" aria-labelledby="history-heading" class="history-section">
+        <div class="history-header">
+          <div>
+            <h2 id="history-heading" class="section-title">Quote History</h2>
+            <p class="section-subtitle">
+              Latest 10 unique quotes saved permanently in SQLite, sorted newest first.
+            </p>
+          </div>
+
+          <div class="search-wrapper">
+            <input
+              id="history-search"
+              type="search"
+              class="search-input"
+              placeholder="Search quotes or authors..."
+              aria-label="Search quote history by text or author"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="clear-search-btn hidden"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div id="history-grid" class="history-grid"></div>
+
+        <div id="history-empty" class="empty-state glass-surface hidden">
+          <h3 id="empty-title" class="empty-title">Your quote history is empty</h3>
+          <p id="empty-description" class="empty-description">
+            Generate your first quote above and QUOTEFLOW will automatically store every unique discovery here.
+          </p>
+          <button id="empty-action-btn" type="button" class="btn btn-primary">
+            Generate First Quote
+          </button>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" aria-labelledby="about-heading" class="about-section">
+        <div class="about-intro">
+          <h2 id="about-heading" class="section-title">About QUOTEFLOW</h2>
+          <p class="section-subtitle">
+            Built for focused daily reflection with server-side API orchestration, automatic deduplication, and durable SQLite persistence.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Server-Side API Fetching</h3>
+            <p>
+              Every quote request routes through the Flask backend with request timeouts and validation, keeping your browsing session resilient even if an upstream service pauses.
+            </p>
+          </article>
+          <article class="about-card">
+            <h3>Duplicate Prevention</h3>
+            <p>
+              Normalized quote text is enforced by a SQLite unique constraint so previously discovered quotes are recognized without cluttering your history.
+            </p>
+          </article>
+          <article class="about-card">
+            <h3>Permanent SQLite Archive</h3>
+            <p>
+              Unique quotes and timestamps persist in SQLite across page refreshes and server restarts, searchable by quote text or author at any time.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">
+          <strong>QUOTEFLOW</strong>
+          <span aria-hidden="true">·</span>
+          <span>Discover Words. Save Inspiration.</span>
+        </p>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#history">Quote History</a>
+          <a href="#about">About</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
